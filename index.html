@@ -639,7 +639,7 @@ function normalizeConv(c){
   if(!c || typeof c!=='object') return null;
   return {
     id: c.id || uid(),
-    title: typeof c.title==='string' && c.title ? c.title : T('defaultTitle'),
+    title: typeof c.title==='string' ? c.title : T('defaultTitle'),
     createdAt: c.createdAt || Date.now(),
     updatedAt: c.updatedAt || Date.now(),
     model: typeof c.model==='string' ? c.model : '',
@@ -884,7 +884,7 @@ function renderMarkdown(src, noHl){
 function startRename(c, titleEl){
   const inp=el('input','rename-input'); inp.value=c.title;
   titleEl.replaceWith(inp); inp.focus(); inp.select();
-  const commit=()=>{ const v=inp.value.trim(); c.title=v||T('defaultTitle'); save(); renderSidebar(); };
+  const commit=()=>{ const v=inp.value.trim(); c.title=v; save(); renderSidebar(); };
   inp.addEventListener('blur',commit);
   inp.addEventListener('keydown',e=>{
     if(e.key==='Enter'){ e.preventDefault(); inp.blur(); }
@@ -1165,7 +1165,7 @@ function renderAll(){
 
 /* ---------- Conversation ops ---------- */
 function newConversation(){
-  const c={ id:uid(), title:T('defaultTitle'), createdAt:Date.now(), updatedAt:Date.now(), model:'', effort:'off', messages:[] };
+  const c={ id:uid(), title:'', createdAt:Date.now(), updatedAt:Date.now(), model:'', effort:'off', messages:[] };
   const dm=state.settings.defaultModel;
   if(dm && state.models.some(m=>m.id===dm)) c.model=dm;
   else if(state.models.length) c.model=state.models[0].id;
@@ -1284,9 +1284,12 @@ async function sendUserMessage(){
     toast(T('toastNoVision'),'warn'); return;
   }
   conv.messages.push({id:uid(), role:'user', content:text, images:imgs, reasoning:'', ts:Date.now(), error:false, model:''});
-  const userCount=conv.messages.filter(m=>m.role==='user').length;
-  if(userCount===1 && (!conv.title || conv.title==='新对话'))
-    conv.title=truncate(text||'[图片消息]',24);
+  const DEF_TITLES=['新对话','New chat'];
+  const untitled=!conv.title || DEF_TITLES.includes(conv.title) || conv.title===T('defaultTitle');
+  if(untitled){
+    const first=conv.messages.find(m=>m.role==='user');
+    if(first) conv.title=truncate(first.content||((first.images&&first.images.length)?'[图片消息]':''),24);
+  }
   conv.updatedAt=Date.now();
   runtime.pendingImages=[]; renderAttachments();
   $('#input').value=''; autoGrow(); updateSendBtn();

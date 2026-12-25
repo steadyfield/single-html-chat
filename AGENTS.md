@@ -22,6 +22,7 @@ that any agent can understand, fix or extend it safely. Read it before editing `
 | `cors_proxy_example.bat` | **User-owned** 2-line launcher (absolute venv python path, port 18101, backend `http://127.0.0.1:18202`). Do not "fix" the hardcoded paths unless asked. |
 | `README.md` | Bilingual user documentation (English first). |
 | `AGENTS.md` | This file. |
+| `docs/*.png` | README showcase screenshots (1520×1275, dark theme); displayed at width 640 in the README. |
 
 Legacy sibling `D:\AI_Projects\html-chat\` is an older revision — do not edit it unless asked.
 

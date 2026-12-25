@@ -33,6 +33,19 @@ any browser or machine.
 - **CORS relay**: `cors_proxy.py` / `cors_proxy_example.bat` add `Access-Control-Allow-Origin: *` for
   services that don't allow cross-origin browser calls.
 
+## Screenshots
+
+Dark theme · English UI, all captured from the running app:
+
+<img src="docs/screenshot-math-code.png" width="640" alt="Chat reply with KaTeX math, syntax-highlighted Python code and collapsible thinking panel">
+<br><em>Chat reply: offline KaTeX math, syntax-highlighted code blocks, collapsible thinking panel.</em>
+
+<img src="docs/screenshot-vision.png" width="640" alt="Vision chat: user-attached image described by the model, with a markdown table">
+<br><em>Vision: an attached image is sent to the model and described (markdown table inside the reply).</em>
+
+<img src="docs/screenshot-settings.png" width="640" alt="Settings modal: connection, request options, model management, data backup">
+<br><em>Settings: connection, request options, per-model management and data backup.</em>
+
 ## Quick start
 
 1. Open `index.html` in a browser → ⚙️ Settings (top right).
@@ -122,6 +135,19 @@ any browser or machine.
   随时切换并持久化。
 - **CORS 中转**：服务不允许跨域时，用 `cors_proxy.py` / `cors_proxy_example.bat` 补
   `Access-Control-Allow-Origin: *` 头。
+
+## 效果展示
+
+暗色主题 · 英文界面，均为实跑截图：
+
+<img src="docs/screenshot-math-code.png" width="640" alt="对话回复：KaTeX 公式、语法高亮代码块、可折叠思考过程">
+<br><em>对话回复：离线 KaTeX 公式、语法高亮代码块、可折叠思考过程。</em>
+
+<img src="docs/screenshot-vision.png" width="640" alt="视觉对话：用户附图由模型描述，回复内含 markdown 表格">
+<br><em>视觉：用户附图发送给模型并得到描述（回复内含 markdown 表格）。</em>
+
+<img src="docs/screenshot-settings.png" width="640" alt="设置弹窗：连接、请求选项、模型管理、数据备份">
+<br><em>设置：连接、请求选项、逐模型管理、数据备份。</em>
 
 ## 快速上手
 
